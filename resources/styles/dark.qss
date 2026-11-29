@@ -38,8 +38,22 @@ QComboBox {
 }
 
 /* Combo Box drop-down list */
-QComboBox {
+QComboBox QAbstractItemView {
     background-color: #ffffff;
+    color: #000000;
+    selection-background-color: #0078d7;
+    selection-color: #ffffff;
+}
+
+/* Combo Box drop-down items */
+QComboBox QAbstractItemView::item {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 4px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #e0e0e0;
     color: #000000;
 }
 
