@@ -1186,9 +1186,9 @@ def outputML_CSV_exists(): #check if the ML output CSV exists, and contains data
     if len(files)>0:
         outputList = [False, [], [], []]
         for aMlFile in files:
-            row_count = 0
-            for row in open(aMlFile, "r", encoding="latin-1"):
-                row_count+= 1
+            with open(aMlFile, "rb") as f:
+                row_count = f.read().count(b'\n') -1
+                writeLogs("    "+str(row_count)+" lines found for existing project "+str(aMlFile)+".\n")
             if row_count>1:
                 (mode, ino, dev, nlink, uid, gid, size, atime, mtime, ctime) = os.stat(aMlFile)
                 outputList[0] = True
