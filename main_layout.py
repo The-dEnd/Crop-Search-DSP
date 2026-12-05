@@ -316,28 +316,32 @@ class Ui_Poincons_selector(object):
         self.lambert_Z.setMaximumSize(QtCore.QSize(16777215, 30))
         self.lambert_Z.setObjectName("lambert_Z")
         self.type_grid.addWidget(self.lambert_Z, 9, 1, 1, 2)
-        
+
+        self.empty3 = QtWidgets.QLabel()
+        self.type_grid.addWidget(self.empty3, 10, 0, 1, 1)
+
         self.fait = QtWidgets.QLabel()
         self.fait.setObjectName("fait")
-        self.type_grid.addWidget(self.fait, 10, 0, 1, 1)
+        self.type_grid.addWidget(self.fait, 11, 0, 1, 1)
         
         self.numFait = QtWidgets.QPlainTextEdit()
         self.numFait.setMaximumSize(QtCore.QSize(16777215, 30))
         self.numFait.setObjectName("numFait")
-        self.type_grid.addWidget(self.numFait, 10, 1, 1, 2)
+        self.type_grid.addWidget(self.numFait, 11, 1, 1, 2)
         
         self.us = QtWidgets.QLabel()
         self.us.setObjectName("us")
-        self.type_grid.addWidget(self.us, 11, 0, 1, 1)
+        self.type_grid.addWidget(self.us, 12, 0, 1, 1)
         
         self.numUs = QtWidgets.QPlainTextEdit()
         self.numUs.setMaximumSize(QtCore.QSize(16777215, 30))
         self.numUs.setObjectName("numUs")
-        self.type_grid.addWidget(self.numUs, 11, 1, 1, 2)
+        self.type_grid.addWidget(self.numUs, 12, 1, 1, 2)
         
         #handling the datation segment (more columns -> insert a grid within the grid)
         self.date_grid = QtWidgets.QGridLayout()
         self.date_grid.setVerticalSpacing(5)
+        self.date_grid.setHorizontalSpacing(8)
         
         self.taql = QtWidgets.QLabel()
         self.taql.setObjectName("taql")
@@ -391,18 +395,18 @@ class Ui_Poincons_selector(object):
         self.datation.addItem("")
         self.datation.addItem("")
         self.datation.addItem("")
-        self.date_grid.addWidget(self.datation, 2, 2, 1, 1)
+        self.date_grid.addWidget(self.datation, 2, 1, 1, 2)
         
-        self.type_grid.addLayout(self.date_grid, 12, 0, 1, 5)
+        self.type_grid.addLayout(self.date_grid, 13, 0, 1, 3)
         
         self.empty1 = QtWidgets.QLabel()
-        self.type_grid.addWidget(self.empty1, 13, 0, 1, 1)
+        self.type_grid.addWidget(self.empty1, 14, 0, 1, 1)
         self.empty2 = QtWidgets.QLabel()
-        self.type_grid.addWidget(self.empty2, 14, 0, 1, 1)
+        self.type_grid.addWidget(self.empty2, 15, 0, 1, 1)
         
         self.namePhoto = QtWidgets.QLabel()
         self.namePhoto.setObjectName("namePhoto")
-        self.type_grid.addWidget(self.namePhoto, 15, 0, 1, 1)
+        self.type_grid.addWidget(self.namePhoto, 16, 0, 1, 1)
         
         left_layout.addLayout(self.type_grid)
         left_layout.addStretch(1) #add a space
