@@ -4,6 +4,9 @@
 import sys, glob, shutil
 import os
 os.environ["OPENCV_SKIP_LOAD"] = "1"
+
+
+
 from PyQt6.QtWidgets import QApplication, QWidget, QFileDialog, QMessageBox, QDialog, QVBoxLayout, QLabel, QLineEdit, QPushButton, QComboBox
 from PyQt6 import QtGui, QtWidgets, QtCore
 from PyQt6.QtGui import QFontDatabase, QKeySequence, QShortcut, QIcon
@@ -27,8 +30,6 @@ import logging.config
 from numDecoRegisters import DecorativeRegisterPopup
 from loadPrefs import load_preferences
 from iconColor import colorIcon, updateIcon, colorPixmap
-
-import run_ML #HereChangeMLAlgo
 
 
 
@@ -79,6 +80,15 @@ def writeLogs(stringToLog): #will handle most of the logging
                 logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"Error writing to main file (to be investigated); resorting to alternative logFile")
         with open(alternativeLogFile, "a", encoding="latin-1") as logFile:
             logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+stringToLog)
+
+imported_run_ML = None #to avoid wasting time importing the ML algorithm at startup if we continue an existing session, run_ML is only imported first time it is actually needed (either to recognize a new batch of pictures, or when clicking the brain in the undetected dies feature
+def import_run_ML():
+    global imported_run_ML
+    print(imported_run_ML)
+    if imported_run_ML is None:
+        import run_ML            # HereChangeMLAlgo
+        imported_run_ML = run_ML
+    return imported_run_ML
 
 
 
@@ -983,7 +993,7 @@ class MLWorker(QObject): #Worker working in parallel with the loading windows of
 
     def run(self):
         global mlFile
-        run_ML.main(self.files, self.update_progress, mlFile) #HereChangeMLAlgo
+        import_run_ML().main(self.files, self.update_progress, mlFile) #HereChangeMLAlgo
         self.finished.emit()
 
     def update_progress(self, value):
@@ -1117,7 +1127,7 @@ class Undetected_Die(QWidget):
         final_frame = [int(min(x1, x2)*(float(width)/float(dispW))), int(min(y1, y2)*(float(heigth)/float(dispH))), int(max(x1, x2)*(float(width)/float(dispW))), int(max(y1, y2)*(float(heigth)/float(dispH)))]
         croppedImage = PIL.Image.open(self.parent.picture).copy().crop(final_frame)
         croppedImage.save("tmp/ccc55bf6f38f21c8fcce3678c90c9caf.png") #an arbitrary UID to prevent a duplication of file name with existing file; MD5 of "This is an arbitrary string for a filename"
-        resultMLAuto = run_ML.predict(["tmp/ccc55bf6f38f21c8fcce3678c90c9caf.png"]) #HereChangeMLAlgo
+        resultMLAuto = import_run_ML().predict(["tmp/ccc55bf6f38f21c8fcce3678c90c9caf.png"]) #HereChangeMLAlgo
         try:
             idDetected = resultMLAuto[0][4] #now that we have the most likely result, let's autofill it on the false negative popup
             writeLogs("    Automatic detection of cropped area: "+idDetected+" with confidence %: "+str(resultMLAuto[0][6])+".\n")
@@ -1398,15 +1408,14 @@ def loadStylesheet(theme): #loads a QSS file, for a theme, e.g. dark/light
         return file.read()
 
 def loadFonts(): #loads all non-standard fonts in the correct directory, before applying style sheets to PyQt
-    for font_file in os.listdir("resources/styles/fonts"):
-        if font_file.lower().endswith((".ttf", ".otf")):
-            font_id = QFontDatabase.addApplicationFont("resources/styles/fonts/"+font_file)
-            if font_id == -1:
-                with open("logs.txt", "a", encoding="latin-1") as logFile:
-                        logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" did not load correctly.\n")
-            else:
-                with open("logs.txt", "a", encoding="latin-1") as logFile:
-                        logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" loaded.\n")
+    with open("logs.txt", "a", encoding="latin-1") as logFile:
+        for font_file in os.listdir("resources/styles/fonts"):
+            if font_file.lower().endswith((".ttf", ".otf")):
+                font_id = QFontDatabase.addApplicationFont("resources/styles/fonts/"+font_file)
+                if font_id == -1:
+                    logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" did not load correctly.\n")
+                else:
+                    logFile.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")+"    Font file "+font_file+" loaded.\n")
 
 def addSize(sherdId): #adds the size of the sherds in the name (and reuses the sherdId to assess a translated name)
     global displaySize, sizeSherd, dict_types
