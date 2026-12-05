@@ -335,14 +335,74 @@ class Ui_Poincons_selector(object):
         self.numUs.setObjectName("numUs")
         self.type_grid.addWidget(self.numUs, 11, 1, 1, 2)
         
+        #handling the datation segment (more columns -> insert a grid within the grid)
+        self.date_grid = QtWidgets.QGridLayout()
+        self.date_grid.setVerticalSpacing(5)
+        
+        self.taql = QtWidgets.QLabel()
+        self.taql.setObjectName("taql")
+        self.date_grid.addWidget(self.taql, 0, 0, 1, 1)
+        
+        self.minl = QtWidgets.QLabel()
+        self.minl.setObjectName("minl")
+        self.date_grid.addWidget(self.minl, 0, 1, 1, 1)
+        
+        self.maxl = QtWidgets.QLabel()
+        self.maxl.setObjectName("maxl")
+        self.date_grid.addWidget(self.maxl, 0, 3, 1, 1)
+        
+        self.taqMin = QtWidgets.QLineEdit()
+        self.taqMin.setMaximumSize(QtCore.QSize(16777215, 30))
+        self.taqMin.setObjectName("taqmin")
+        self.date_grid.addWidget(self.taqMin, 0, 2, 1, 1)
+        
+        self.taqMax = QtWidgets.QLineEdit()
+        self.taqMax.setMaximumSize(QtCore.QSize(16777215, 30))
+        self.taqMax.setObjectName("taqmax")
+        self.date_grid.addWidget(self.taqMax, 0, 4, 1, 1)
+        
+        self.tpql = QtWidgets.QLabel()
+        self.tpql.setObjectName("tpql")
+        self.date_grid.addWidget(self.tpql, 1, 0, 1, 1)
+        
+        self.minl2 = QtWidgets.QLabel()
+        self.minl2.setObjectName("minl2")
+        self.date_grid.addWidget(self.minl2, 1, 1, 1, 1)
+        self.maxl2 = QtWidgets.QLabel()
+        self.maxl2.setObjectName("maxl2")
+        self.date_grid.addWidget(self.maxl2, 1, 3, 1, 1)
+        
+        self.tpqMin = QtWidgets.QLineEdit()
+        self.tpqMin.setMaximumSize(QtCore.QSize(16777215, 30))
+        self.tpqMin.setObjectName("tpqmin")
+        self.date_grid.addWidget(self.tpqMin, 1, 2, 1, 1)
+        
+        self.tpqMax = QtWidgets.QLineEdit()
+        self.tpqMax.setMaximumSize(QtCore.QSize(16777215, 30))
+        self.tpqMax.setObjectName("tpqmax")
+        self.date_grid.addWidget(self.tpqMax, 1, 4, 1, 1)
+        
+        self.datationl = QtWidgets.QLabel()
+        self.datationl.setObjectName("datationl")
+        self.date_grid.addWidget(self.datationl, 2, 0, 1, 1)
+        
+        self.datation = QtWidgets.QComboBox()
+        self.datation.setObjectName("datation")
+        self.datation.addItem("")
+        self.datation.addItem("")
+        self.datation.addItem("")
+        self.date_grid.addWidget(self.datation, 2, 2, 1, 1)
+        
+        self.type_grid.addLayout(self.date_grid, 12, 0, 1, 5)
+        
         self.empty1 = QtWidgets.QLabel()
-        self.type_grid.addWidget(self.empty1, 12, 0, 1, 1)
+        self.type_grid.addWidget(self.empty1, 13, 0, 1, 1)
         self.empty2 = QtWidgets.QLabel()
-        self.type_grid.addWidget(self.empty2, 13, 0, 1, 1)
+        self.type_grid.addWidget(self.empty2, 14, 0, 1, 1)
         
         self.namePhoto = QtWidgets.QLabel()
-        self.namePhoto.setObjectName("us")
-        self.type_grid.addWidget(self.namePhoto, 14, 0, 1, 1)
+        self.namePhoto.setObjectName("namePhoto")
+        self.type_grid.addWidget(self.namePhoto, 15, 0, 1, 1)
         
         left_layout.addLayout(self.type_grid)
         left_layout.addStretch(1) #add a space
@@ -890,6 +950,11 @@ class Ui_Poincons_selector(object):
         self.display_types.clicked.connect(Poincons_selector.show_types) # type: ignore
         self.mode_CRA.currentTextChanged['QString'].connect(Poincons_selector.cra_changed_type) # type: ignore
         self.rig_num.textChanged.connect(Poincons_selector.cra_changed_number) # type: ignore
+        self.taqMin.textChanged.connect(Poincons_selector.datation_changed) # type: ignore
+        self.taqMax.textChanged.connect(Poincons_selector.datation_changed) # type: ignore
+        self.tpqMin.textChanged.connect(Poincons_selector.datation_changed) # type: ignore
+        self.tpqMax.textChanged.connect(Poincons_selector.datation_changed) # type: ignore
+        self.datation.currentIndexChanged.connect(Poincons_selector.datation_changed) # type: ignore
         self.country.textChanged.connect(Poincons_selector.country_changed) # type: ignore
         self.lambert_X.textChanged.connect(Poincons_selector.x_changed) # type: ignore
         self.lambert_Z.textChanged.connect(Poincons_selector.z_changed) # type: ignore
@@ -972,6 +1037,16 @@ class Ui_Poincons_selector(object):
         self.country.setPlaceholderText(_translate("Poincons_selector", tr("country")))
         self.lambert_Y.setPlaceholderText(_translate("Poincons_selector", "Lambert 93 - Y"))
         self.us.setText(_translate("Poincons_selector", tr("contextNr")))
+        self.taql.setText(_translate("Poincons_selector", tr("TAQ")))
+        self.tpql.setText(_translate("Poincons_selector", tr("TPQ")))
+        self.minl.setText(_translate("Poincons_selector", tr("min")))
+        self.maxl.setText(_translate("Poincons_selector", tr("max")))
+        self.minl2.setText(_translate("Poincons_selector", tr("min")))
+        self.maxl2.setText(_translate("Poincons_selector", tr("max")))
+        self.datationl.setText(_translate("Poincons_selector", tr("datation")))
+        self.datation.setItemText(0, _translate("Poincons_selector", tr("yes")))
+        self.datation.setItemText(1, _translate("Poincons_selector", tr("maybe")))
+        self.datation.setItemText(2, _translate("Poincons_selector", tr("no")))
         self.numUs.setPlaceholderText(_translate("Poincons_selector", tr("contextPrompt")))
         self.label_X.setText(_translate("Poincons_selector", "X"))
         self.label_spot.setText(_translate("Poincons_selector", tr("loca")))

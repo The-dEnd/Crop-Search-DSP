@@ -227,6 +227,7 @@ class Selector_Main(QWidget):
         us = self.ui.numUs.toPlainText().replace(";",",").replace("\n","\t").replace("\r","")
         craType = self.ui.mode_CRA.currentText().split(" ")[0]
         craNum = self.ui.rig_num.toPlainText().replace(";",",").replace("\n","\t").replace("\r","")
+        datation = "$".join([self.ui.datation.currentText(), self.ui.taqMin.text(), self.ui.taqMax.text(), self.ui.tpqMin.text(), self.ui.tpqMax.text()])
         if self.ui.unknownCRA.isChecked():
             craNum = tr("otherType")
         author = self.ui.author.displayText().replace(";",",").replace("\n","\t").replace("\r","")
@@ -241,8 +242,8 @@ class Selector_Main(QWidget):
             lLocations.append(tr("bottom"))
         location = "/".join(lLocations)#merge the active parts of edge/belly/bottom/handle
         writeLogs("    Finished retrieving values...\n")
-        writeLogs("    Retrieved values"+str(";".join([typeDie, numberDie, str(comment), country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resultML, str(nDie)]))+"\n")
-        return(typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resultML, str(nDie))
+        writeLogs("    Retrieved values"+str(";".join([typeDie, numberDie, str(comment), country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resultML, str(nDie), datation]))+"\n")
+        return(typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resultML, str(nDie), datation)
 
     def search_clicked(self): #handles the "next" button: logs the files, processes the user inputs, and opens a new sherd
         global fold, currentIndex
@@ -376,6 +377,7 @@ class Selector_Main(QWidget):
         self.ui.force_number.setText("")
         if len(aux1)>0: #if the entry comes from a rollback, populate it with current information
             aux1list = aux1.split("$") #split all values from aux1 back into a list
+            #print(aux1list)
             self.ui.comment_box.setPlainText(aux1list[0])
             self.ui.country.setPlainText(aux1list[1])
             self.ui.region.setPlainText(aux1list[2])
@@ -390,6 +392,11 @@ class Selector_Main(QWidget):
             self.ui.mode_CRA.setCurrentText(aux1list[11])
             self.ui.rig_num.setPlainText(aux1list[12])
             self.ui.author.setText(aux1list[14])
+            self.ui.datation.setCurrentText(aux1list[16])
+            self.ui.taqMin.setText(aux1list[17])
+            self.ui.taqMax.setText(aux1list[18])
+            self.ui.tpqMin.setText(aux1list[19])
+            self.ui.tpqMax.setText(aux1list[20])
             locationsDie = aux1list[13].split("/")
             for x in locationsDie:
                 if x == tr("edge"):
@@ -451,19 +458,32 @@ class Selector_Main(QWidget):
         self.ui.lambert_X.setPlainText(loc[5])
         self.ui.lambert_Y.setPlainText(loc[6])
         self.ui.lambert_Z.setPlainText(loc[7])
+        #try:
+        self.ui.taqMin.setText(loc[8])
+        self.ui.taqMax.setText(loc[9])
+        self.ui.tpqMin.setText(loc[10])
+        self.ui.tpqMax.setText(loc[11])
+        self.ui.datation.setCurrentText(loc[12])
+        #except:
+        #    pass
     
     def set_location(self):#overwrites the geographical location of reviewed site
         writeLogs("    New default location saved.")
-        ctry = self.ui.country.toPlainText()
-        rg = self.ui.region.toPlainText()
-        dpt = self.ui.department.toPlainText()
-        mnc = self.ui.municipality.toPlainText()
-        st = self.ui.site.toPlainText()
-        x = self.ui.lambert_X.toPlainText()
-        y = self.ui.lambert_Y.toPlainText()
-        z = self.ui.lambert_Z.toPlainText()
+        ctry = self.ui.country.toPlainText().replace(",",".")
+        rg = self.ui.region.toPlainText().replace(",",".")
+        dpt = self.ui.department.toPlainText().replace(",",".")
+        mnc = self.ui.municipality.toPlainText().replace(",",".")
+        st = self.ui.site.toPlainText().replace(",",".")
+        x = self.ui.lambert_X.toPlainText().replace(",",".")
+        y = self.ui.lambert_Y.toPlainText().replace(",",".")
+        z = self.ui.lambert_Z.toPlainText().replace(",",".")
+        taqm = self.ui.taqMin.text().replace(",",".")
+        taqM = self.ui.taqMax.text().replace(",",".")
+        tpqm = self.ui.tpqMin.text().replace(",",".")
+        tpqM = self.ui.tpqMax.text().replace(",",".")
+        datation = self.ui.datation.currentText().replace(",",".")
         with open("resources/data/default_location.conf","w", encoding="latin-1") as locFile:
-            locFile.write(",".join([ctry,rg,dpt,mnc,st,x,y,z]))
+            locFile.write(",".join([ctry,rg,dpt,mnc,st,x,y,z,taqm,taqM,tpqm,tpqM,datation]))
 
     def history_force(self): #the user uses an historical item from recent history list
         new_value = self.ui.recentChoices.currentText()
@@ -582,6 +602,7 @@ class Selector_Main(QWidget):
     def convert_finalOutput_to_MLOutput(self, listFinalOutput): #converts back the final output to the ML output data file; this unfortunately stripes most of added information (e.g. location, ...) from the file
         #TODO: merge all other columns, put them in "Aux1" to keep track of e.g. location in case of a rollback, and change function newPart accordingly (if aux1<>"", then popuplate the view with this data)
         global reverse_dict_types
+        #print(listFinalOutput)
         listMLOutput = [''] * 40
         listMLOutput[0] = listFinalOutput[0]
         listMLOutput[1] = listFinalOutput[1]
@@ -594,7 +615,7 @@ class Selector_Main(QWidget):
         listMLOutput[37] = listFinalOutput[22]
         listMLOutput[38] = listFinalOutput[23]
         listMLOutput[39] = listFinalOutput[24]
-        listMLOutput[26] = "$".join(listFinalOutput[6:21] + [listFinalOutput[27] if len(listFinalOutput) > 27 else ""]) #populate field Aux1 with all the other informations
+        listMLOutput[26] = "$".join(listFinalOutput[6:21] + [listFinalOutput[27] if len(listFinalOutput) > 27 else ""] + [listFinalOutput[28] if len(listFinalOutput) > 28 else ""]) #populate field Aux1 with all the other informations
         #the following lines will convert listFinalOutput[4:5] to the 4-digits ML output format, e.g. ["rouelle","8"] => 1008
         codedType = str(reverse_dict_types[listFinalOutput[4]])
         exactDie = "000"+listFinalOutput[5] #left-zero-padding, to ensure that e.g. 8 => 008, and 22 => 022
@@ -655,6 +676,14 @@ class Selector_Main(QWidget):
     def cra_changed_type(self):#function to log user actions; no direct fonctionnal use
         value = self.ui.mode_CRA.currentText()
         writeLogs("    CRA type changed to \""+value+"\"\n")
+        
+    def datation_changed(self):#function to log user actions; no direct fonctionnal use
+        taqm = self.ui.taqMin.text()
+        taqM= self.ui.taqMax.text()
+        tpqm = self.ui.tpqMin.text()
+        tpqM = self.ui.tpqMax.text()
+        dat = self.ui.datation.currentText()
+        writeLogs("    CRA type changed to \""+";".join([dat,taqm,taqM,tpqm,tpqM])+"\" (datation, TAQ min, TAQ max, TPQ min, TPQ max)\n")
 
     def cra_changed_number(self):#function to log user actions, and automatically switch checkbox accordingly
         value = self.ui.rig_num.toPlainText()
@@ -1120,6 +1149,11 @@ class Undetected_Die(QWidget):
         us = self.parent.ui.numUs.toPlainText()
         craType = self.parent.ui.mode_CRA.currentText().split(" ")[0]
         craNum = self.parent.ui.rig_num.toPlainText()
+        datation = self.parent.ui.datation.currentText()
+        taqMin = self.parent.ui.taqMin.text()
+        taqMax = self.parent.ui.taqMax.text()
+        tpqMin = self.parent.ui.tpqMin.text()
+        tpqMax = self.parent.ui.tpqMax.text()
         if self.parent.ui.unknownCRA.isChecked():
             craNum = tr("otherType")
         author = self.parent.ui.author.displayText()
@@ -1133,7 +1167,7 @@ class Undetected_Die(QWidget):
         if self.parent.ui.checkBox_bottom.isChecked():
             lLocations.append(tr("bottom"))
         location = "/".join(lLocations)#merge the active parts of edge/belly/bottom/handle
-        return(comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author)
+        return(comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, datation, taqMin, taqMax, tpqMin, tpqMax)
 
 
 
@@ -1156,7 +1190,7 @@ def outputML_CSV_exists(): #check if the ML output CSV exists, and contains data
         return [False, [], [], []]
 
 def output_application_csv(lOut,numDie,numDecor,numPhoto,namePhoto,path,coords):#writes manual review results in Final_Output.csv
-    [typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resML, nDie] = lOut
+    [typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resML, nDie, datation] = lOut
     #print(lOut)
     global headerRow
     x1,y1,x2,y2 = coords
@@ -1166,13 +1200,13 @@ def output_application_csv(lOut,numDie,numDecor,numPhoto,namePhoto,path,coords):
             with open(file_path, "w", encoding='latin-1') as outputFile:
                 outputFile.write(";".join(headerRow)+"\n")
         with open(file_path, "a", encoding='latin-1') as outputFile:
-            outputFile.write(";".join([numDie,numDecor,numPhoto,namePhoto,typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author,str(x1),str(y1),str(x2),str(y2), resML, "", nDie])+"\n") #the empty "" at the end is leaving room for the enventual repetitions of patterns
+            outputFile.write(";".join([numDie,numDecor,numPhoto,namePhoto,typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author,str(x1),str(y1),str(x2),str(y2), resML, "", nDie, datation])+"\n") #the empty "" at 27th column is leaving room for the enventual repetitions of patterns
     writeLogs("    Written!\n")
 
 
 def output_application_files(lOut,numDie,numDecor,numPhoto,namePhoto):#TODO pas encore fini
     #print(namePhoto)
-    [typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resML, nDie] = lOut
+    [typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, resML, nDie, datation] = lOut
     writeLogs("    Copying files... "+str(lOut)+"\n")
     path=os.path.dirname(namePhoto)
 

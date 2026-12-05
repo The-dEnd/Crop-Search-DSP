@@ -27,8 +27,8 @@
     #accentuated characters are duplicated to ease up understanding of reverse dictionnary
 
 "headerRow":
-    "en": "Die #;Sherd #;Picture #;Picture name;Type of die patter;Die pattern #;Comment;Country;Region/State;District/County;City;Exact location;Lambert-X;Lambert-Y;Lambert-Z;Item # (oven, dig, ...);Stratigraphy #;CRA type;CRA #;Sherd position on the pottery;Username;X left;Y bottom;X right;Y top;ML feedback (please liaise with devs);Repeated die pattern on the same sherd?;UID"
-    "fr": "Numero de decor;Numero de tesson;Numero de photo;Nom photo;Type de motif identifie;Numero de motif identifie;Commentaire;Pays;Region;Departement;Commune;Site/Lieu-dit;Lambert-X;Lambert-Y;Lambert-Z;Numero de fait;Numero d'US;Type de CRA;Numero de CRA;Position du tesson;Auteur de l'identification;X gauche;Y bas;X droite;Y haut;retex ML (communiquer aux devs);Registre décoratif répété?;UID"
+    "en": "Die #;Sherd #;Picture #;Picture name;Type of die patter;Die pattern #;Comment;Country;Region/State;District/County;City;Exact location;Lambert-X;Lambert-Y;Lambert-Z;Item # (oven, dig, ...);Stratigraphy #;CRA type;CRA #;Sherd position on the pottery;Username;X left;Y bottom;X right;Y top;ML feedback (please liaise with devs);Repeated die pattern on the same sherd?;UID;Datation (datation, TAQ min/max, TPQ min/max))"
+    "fr": "Numero de decor;Numero de tesson;Numero de photo;Nom photo;Type de motif identifie;Numero de motif identifie;Commentaire;Pays;Region;Departement;Commune;Site/Lieu-dit;Lambert-X;Lambert-Y;Lambert-Z;Numero de fait;Numero d'US;Type de CRA;Numero de CRA;Position du tesson;Auteur de l'identification;X gauche;Y bas;X droite;Y haut;retex ML (communiquer aux devs);Registre décoratif répété?;UID;Datation (datation, TAQ min/max, TPQ min/max)"
 
 "loca":
     "en": "Location"
@@ -359,17 +359,50 @@
     "fr": "Choisissez un type →"
 
 
+"TAQ":
+    "en": "TAQ"
+    "fr": "TAQ"
+
+
+"TPQ":
+    "en": "TPQ"
+    "fr": "TPQ"
+
+
+"min":
+    "en": "min"
+    "fr": "min"
+
+
+"max":
+    "en": "max"
+    "fr": "max"
+
+
+"yes":
+    "en": "yes"
+    "fr": "oui"
+
+
+"no":
+    "en": "no"
+    "fr": "non"
+
+
+"maybe":
+    "en": "maybe"
+    "fr": "peut-être"
+    
+
+"datation":
+    "en": "Datation"
+    "fr": "Datation"
+    
+
 "okMsg":
     "en": "OK"
     "fr": "Klar"
     
-"okMsg":
-"en": "OK"
-"fr": "Klar"
-
-"okMsg":
-"en": "OK"
-"fr": "Klar"
 
 
 "okMsg":
