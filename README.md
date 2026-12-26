@@ -17,6 +17,7 @@ Si vous téléchargez le code source, veuillez noter que le modèle "best.pt" es
 Si vous avez des questions, que vous repérez un problème, ou que vous avez besoin d'aide pour adapter l'outil à vos propres besoins, merci d'envoyer un mail à ⅿａхіⅿе.hսａгt60@ⅼａροѕtе.ոеt (retapez l'adresse manuellement, j'ai ajouté des caractères homoglyphiques et un copier-coller ne fonctionnera pas).
 
 Projet-frère pour visualiser les résultats dans un SIG: [Review SIG Crop Search DSP](https://github.com/The-dEnd/Review-SIG-Crop-Search-DSP)
+
 Projet-frère pour entraîner un modèle sur vos propres motifs: [PoinçonLab](https://github.com/The-dEnd/PoinconLab)
 
 
@@ -46,6 +47,7 @@ If you spot a bug, or require assistance to adapt the script to your needs, plea
 (retype manually, it contains homoglyphic characters and cannot be directly copy-pasted)
 
 "Sister-ship" project for viewing results on a map: [Review SIG Crop Search DSP](https://github.com/The-dEnd/Review-SIG-Crop-Search-DSP)
+
 "Sister-ship" project for training a model to recognize die patterns on your own sherds: [PoinçonLab](https://github.com/The-dEnd/PoinconLab)
 
 Citing this source is not required by the tool's licence, but would be kindly appreciated. To cite: "Crop-Search-DSP https://github.com/The-dEnd/Crop-Search-DSP"
