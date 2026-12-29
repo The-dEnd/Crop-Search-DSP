@@ -37,6 +37,16 @@ QLabel {
     border: none;
 }
 
+/*specific theme for the preview in the theme_popup.py file*/
+QLabel[themePreview="true"] {
+    background-color: #E8EDF2;
+
+    color: #344252;
+    border: 1px solid #D0D9E2;
+    border-radius: 9px;
+    padding: 8px;
+    min-height: 20px;
+}
 
 /* =========================================================
    BUTTONS - RAISED AERO EFFECT

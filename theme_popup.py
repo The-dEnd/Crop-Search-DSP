@@ -34,6 +34,7 @@ class Ui_themeDialog(QDialog):
             oneTheme = ClickQLabel(self.scrollAreaWidgetContents)
             oneTheme.setText(basicName)
             oneTheme.setObjectName(basicName)
+            oneTheme.setProperty("themePreview", True)
             if basicName != "default": #the default theme is empty; if we do not "cheat" with it, it will be displayed with current style, instead of its real default value
                 oneTheme.setStyleSheet(loadStylesheet(basicName))
             else:

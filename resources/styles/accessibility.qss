@@ -20,9 +20,16 @@ QWidget {
 QLabel {
     background: transparent;
     color: #FFFFFF;
-    font-size: 13px;
+    font-size: 12px;
     padding: 0px;
     margin: 0px;
+}
+/*specific theme for the preview in the theme_popup.py file*/
+QLabel[themePreview="true"] {
+    background-color: #2F67B1;
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    padding: 12px;
 }
 
 /* ---------- Buttons ---------- */
@@ -42,9 +49,9 @@ QLineEdit, QTextEdit, QPlainTextEdit {
     background-color: #FFFFFF;
     color: #000000;
     border: 2px solid #BF2C23;
-    padding: 1px 6px;
+    padding: 1px 1px;
+    font-size: 11px;
     min-height: 20px;
-    font-size: 13px;
     selection-background-color: #BF2C23;
     selection-color: #FFFFFF;
     placeholder-text-color: #4A4A4A;
