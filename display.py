@@ -84,7 +84,7 @@ def writeLogs(stringToLog): #will handle most of the logging
 imported_run_ML = None #to avoid wasting time importing the ML algorithm at startup if we continue an existing session, run_ML is only imported first time it is actually needed (either to recognize a new batch of pictures, or when clicking the brain in the undetected dies feature
 def import_run_ML():
     global imported_run_ML
-    print(imported_run_ML)
+    #print(imported_run_ML)
     if imported_run_ML is None:
         import run_ML            # HereChangeMLAlgo
         imported_run_ML = run_ML
@@ -1105,9 +1105,9 @@ class Undetected_Die(QWidget):
             basicWarning(tr("noSelect"))
             writeLogs("    false negative (undetected die) FAILED: no die type/number provided "+str(coord_raw)+".\n")
             return(None)
-        comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author = self.getParentAttributes()
+        comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, datation, taqMin, taqMax, tpqMin, tpqMax = self.getParentAttributes()
         writeLogs("    false negative (undetected die) validated as "+str(typeDie)+" "+str(numberDie)+"\n")
-        output = [typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, "FN", self.uid]
+        output = [typeDie, numberDie, comment, country, region, department, municipality, site, x, y, z, fait, us, craType, craNum, location, author, "FN", str(self.uid[3:]), "$".join([datation, taqMin, taqMax, tpqMin, tpqMax])]
         self.parent.checkDecorativeRegister(typeDie+numberDie, self.parent.data[3]) #checkDecorativeRegister checks whether there are multiple decorative registers for the same die, and updates the comment field accordingly
         output_application_files(output,self.parent.ui.dieTxtId.text(),self.parent.ui.sherdTxtId.text(),self.parent.data[2],self.parent.data[3])
         output_application_csv(output,self.parent.ui.dieTxtId.text(),self.parent.ui.sherdTxtId.text(),self.parent.data[2],self.parent.data[3], fold, final_frame)
